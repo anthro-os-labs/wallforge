@@ -1,0 +1,5 @@
+module org.kde.wallforge
+plugin wallforgeplugin
+WallforgeVideo 1.0 WallforgeVideo
+singleton WallforgeControl 1.0 WallforgeControl
+singleton FullscreenMonitor 1.0 FullscreenMonitor

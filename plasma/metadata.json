@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.kde.wallforge",
+    "Name": "Wallforge Video Wallpaper",
+    "Name[ru]": "Видеообои Wallforge",
+    "Description": "Offline looping video wallpaper for KDE Plasma 6 on Wayland",
+    "Description[ru]": "Офлайн зацикленные видеообои для KDE Plasma 6 на Wayland",
+    "Version": "1.0.0",
+    "License": "MIT",
+    "Authors": [ { "Name": "Wallforge contributors" } ]
+  },
+  "X-Plasma-API": "declarativeappletscript",
+  "X-Plasma-MainScript": "ui/main.qml",
+  "KPackageStructure": "Plasma/Wallpaper"
+}

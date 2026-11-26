@@ -1,0 +1,12 @@
+Wallforge
+Copyright (c) 2026 Wallforge contributors
+
+Wallforge is licensed under the MIT License.
+
+Rust dependencies: anyhow, clap, dirs, serde, serde_json and toml are
+distributed under MIT OR Apache-2.0.
+
+Qt 6 is dual-licensed under GPL v3 and commercial Qt licenses. KDE Frameworks
+and Extra CMake Modules are typically distributed under LGPL-2.1-or-later or
+similar KDE licenses. Wallforge does not bundle media codecs; decoding depends
+on the system Qt Multimedia backend and installed codec packages.
