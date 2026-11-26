@@ -2,7 +2,7 @@
 # Wallforge installer: downloads the latest .deb from GitHub Releases and installs it.
 set -euo pipefail
 
-REPO="${WALLFORF_REPO:-YOUR_GITHUB_USERNAME/wallforge}"
+REPO="${WALLFORF_REPO:-anthro-os-labs/wallforge}"
 API="https://api.github.com/repos/$REPO/releases/latest"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
