@@ -5,6 +5,7 @@
 WallforgeVideo::WallforgeVideo(QQuickItem *parent) : QQuickItem(parent) {
     setFlag(ItemHasContents, true);
     m_player.setAudioOutput(&m_audio);
+    m_player.setVideoSink(&m_sink);
     m_player.setLoops(QMediaPlayer::Infinite);
 
     connect(&m_player, &QMediaPlayer::errorOccurred, this,
@@ -12,7 +13,7 @@ WallforgeVideo::WallforgeVideo(QQuickItem *parent) : QQuickItem(parent) {
             emit playbackError(message.isEmpty() ? QStringLiteral("video playback failed") : message);
         });
 
-    connect(&m_player, &QMediaPlayer::videoFrameChanged, this, [this](const QVideoFrame &frame) {
+    connect(&m_sink, &QVideoSink::videoFrameChanged, this, [this](const QVideoFrame &frame) {
         if (frame.isValid()) {
             m_frame = frame;
             m_hasNewFrame = true;
@@ -45,7 +46,8 @@ void WallforgeVideo::setPlaying(bool playing) {
     if (m_playing == playing) return;
     m_playing = playing;
     emit playingChanged();
-    applySource();
+    if (m_source.isEmpty()) return;
+    if (m_playing) m_player.play(); else m_player.pause();
 }
 
 void WallforgeVideo::setFps(int fps) {
@@ -65,8 +67,8 @@ void WallforgeVideo::setMuted(bool muted) {
 
 void WallforgeVideo::applySource() {
     if (m_source.isEmpty()) {
-        m_player.setSource(QUrl());
         m_player.stop();
+        m_player.setSource(QUrl());
         return;
     }
     m_player.setSource(m_source);
@@ -80,19 +82,23 @@ QSGNode *WallforgeVideo::updatePaintNode(QSGNode *oldNode, UpdatePaintNodeData *
     if (image.isNull()) { delete oldNode; return nullptr; }
 
     auto *node = static_cast<QSGSimpleTextureNode *>(oldNode);
-    if (!node) node = new QSGSimpleTextureNode;
+    if (!node) {
+        node = new QSGSimpleTextureNode;
+        node->setOwnsTexture(true);
+    }
 
-    QQuickWindow *window = this->window();
-    if (!window) return node;
+    QQuickWindow *win = window();
+    if (!win) return node;
 
-    QSGTexture *texture = window->createTextureFromImage(image);
+    QSGTexture *texture = win->createTextureFromImage(image);
     if (!texture) return node;
 
     const QSizeF frameSize(image.width(), image.height());
     const QSizeF itemSize(width(), height());
     if (frameSize.isEmpty() || itemSize.isEmpty()) { delete texture; return node; }
 
-    const qreal scale = qMax(itemSize.width() / frameSize.width(), itemSize.height() / frameSize.height());
+    const qreal scale = qMax(itemSize.width() / frameSize.width(),
+                             itemSize.height() / frameSize.height());
     const QSizeF scaledSize = frameSize * scale;
     const QPointF offset((itemSize.width() - scaledSize.width()) / 2.0,
                          (itemSize.height() - scaledSize.height()) / 2.0);
