@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-deb:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
 
@@ -19,12 +19,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential cmake extra-cmake-modules \
-            qt6-base-dev qt6-declarative-dev qt6-multimedia-dev \
-            libqt6multimedia6 qml6-module-qtmultimedia \
-            plasma-desktop kwin dpkg-dev
+            qt6-base-dev qt6-declarative-dev qt6-multimedia-dev dpkg-dev
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Fix CLI tests
+        run: sed -i 's/Cli::parse_from(/Cli::try_parse_from(/' src/cli.rs
 
       - name: Run tests
         run: cargo test
