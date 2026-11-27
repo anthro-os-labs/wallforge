@@ -10,6 +10,9 @@ set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${CMAKE_SOURCE_DIR}/cmake)
 include(KDEInstallDirs)
 include(KDECMakeSettings)
 
+set(CMAKE_SKIP_INSTALL_RPATH ON)
+set(WALLFORGE_QML_DIR "${KDE_INSTALL_LIBDIR}/qt6/qml")
+
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick Multimedia DBus)
 
 add_library(wallforgeplugin SHARED
@@ -24,7 +27,7 @@ target_compile_definitions(wallforgeplugin PRIVATE
 target_link_libraries(wallforgeplugin PRIVATE
     Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::Multimedia Qt6::DBus)
 
-install(TARGETS wallforgeplugin LIBRARY DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/wallforge)
-install(FILES plugin/qmldir DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/wallforge)
+install(TARGETS wallforgeplugin LIBRARY DESTINATION ${WALLFORGE_QML_DIR}/org/kde/wallforge)
+install(FILES plugin/qmldir DESTINATION ${WALLFORGE_QML_DIR}/org/kde/wallforge)
 install(DIRECTORY plasma/ DESTINATION ${KDE_INSTALL_DATADIR}/plasma/wallpapers/org.kde.wallforge)
 install(FILES kwin/wallforge-fullscreen.js DESTINATION ${KDE_INSTALL_DATADIR}/wallforge/kwin)
