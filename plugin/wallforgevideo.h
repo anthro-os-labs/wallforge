@@ -3,6 +3,7 @@
 #include <QQuickItem>
 #include <QMediaPlayer>
 #include <QAudioOutput>
+#include <QVideoSink>
 #include <QVideoFrame>
 #include <QTimer>
 #include <QUrl>
@@ -42,6 +43,7 @@ private:
 
     QMediaPlayer m_player;
     QAudioOutput m_audio;
+    QVideoSink m_sink;
     QVideoFrame m_frame;
     QTimer m_frameTimer;
     QUrl m_source;
