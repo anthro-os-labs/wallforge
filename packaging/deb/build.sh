@@ -20,7 +20,7 @@ Package: wallforge
 Version: $VERSION
 Architecture: $ARCH
 Maintainer: Wallforge contributors <wallforge@example.invalid>
-Depends: plasma-desktop, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtmultimedia, libqt6multimedia6, kwin
+Depends: plasma-desktop, qml6-module-qtquick, qml6-module-qtquick-controls, qml6-module-qtquick-layouts, qml6-module-qtmultimedia, libqt6multimedia6
 Recommends: plasma-workspace
 Section: kde
 Priority: optional
